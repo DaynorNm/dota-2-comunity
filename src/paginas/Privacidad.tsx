@@ -23,7 +23,7 @@ export function Privacidad() {
         Cuando un jugador abre un perfil, su navegador pide a OpenDota las partidas recientes, victorias y héroes de
         esa cuenta. No las guardamos. Si no quieres que se vean, desactiva «Compartir estadísticas de partidas» en las
         opciones de Dota 2. OpenDota recibe la dirección de red de quien hace la consulta, y las imágenes de héroes y
-        fotos se cargan desde servidores de Steam.
+        fotos se cargan desde servidores de Steam. Las de medallas vienen de OpenDota.
       </p>
       <h2>Quién los ve</h2>
       <p>Los jugadores que entraron con su cuenta. Quien no ha entrado no los ve.</p>

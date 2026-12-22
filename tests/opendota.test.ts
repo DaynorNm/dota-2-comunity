@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { archivoMedalla } from '../src/componentes/ImagenMedalla'
 import { comoDuracion, gano, haceCuanto, leerPartidas, nombreModo, porcentaje, promedioYMaximo } from '../src/lib/opendota'
 
 const cruda = {
@@ -29,6 +30,13 @@ describe('estadísticas de OpenDota', () => {
   it('avisa cuando se agota el límite', async () => {
     vi.stubGlobal('fetch', async () => new Response('', { status: 429 }))
     await expect(leerPartidas('1')).rejects.toThrow('Espera un minuto')
+  })
+
+  it.each([
+    [null, null, 'rank_icon_0'], [5, null, 'rank_icon_5'], [8, null, 'rank_icon_8'], [8, 3547, 'rank_icon_8'],
+    [8, 100, 'rank_icon_8b'], [8, 10, 'rank_icon_8c'],
+  ])('medalla %s con puesto %s usa %s', (codigo, puesto, archivo) => {
+    expect(archivoMedalla(codigo, puesto)).toBe(archivo)
   })
 
   it('da formato a los valores', () => {

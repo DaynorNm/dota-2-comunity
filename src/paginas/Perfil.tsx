@@ -4,6 +4,7 @@ import { Link, useOutletContext, useParams, useSearchParams } from 'react-router
 import { idDota } from '../../supabase/functions/_shared/dota.ts'
 import { Avatar } from '../componentes/Avatar'
 import { Balance, Heroes, Partidas, Resumen } from '../componentes/Estadisticas'
+import { ImagenMedalla } from '../componentes/ImagenMedalla'
 import { Medalla } from '../componentes/Medalla'
 import { MisDatos } from '../componentes/MisDatos'
 import { leerJugador, type Jugador } from '../lib/jugadores'
@@ -56,7 +57,10 @@ function Ficha({ jugador }: { jugador: Jugador }) {
             </p>
           </div>
         </div>
-        <Balance cuenta={cuenta} />
+        <div className="flex flex-wrap items-center gap-x-10 gap-y-4">
+          <Balance cuenta={cuenta} />
+          <ImagenMedalla jugador={jugador} lado={128} />
+        </div>
       </header>
 
       <nav aria-label="Secciones del perfil" className="flex gap-6 overflow-x-auto border-b border-linea">

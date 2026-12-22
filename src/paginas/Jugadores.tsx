@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { Avatar } from '../componentes/Avatar'
+import { ImagenMedalla } from '../componentes/ImagenMedalla'
 import { Medalla } from '../componentes/Medalla'
 import { leerJugadores } from '../lib/jugadores'
 import { ROLES } from '../lib/roles'
@@ -51,7 +52,10 @@ export function Jugadores() {
             >
               <span className="row-span-3 sm:row-span-1"><Avatar url={j.avatar_url} lado={56} /></span>
               <span className="min-w-0 truncate text-lg font-semibold">{j.nombre}</span>
-              <Medalla jugador={j} />
+              <span className="flex items-center gap-3">
+                <ImagenMedalla jugador={j} lado={48} />
+                <Medalla jugador={j} />
+              </span>
               <span className="text-suave">{j.jugador_roles.map((r) => r.roles_juego.nombre).join(', ') || 'Sin roles elegidos'}</span>
             </Link>
           </li>
