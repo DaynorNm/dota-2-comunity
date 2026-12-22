@@ -3,10 +3,13 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { Marco } from './componentes/Marco'
+import { RequiereSesion } from './componentes/RequiereSesion'
 import { Entrar } from './paginas/Entrar'
 import { Inicio } from './paginas/Inicio'
-import { Perfil } from './paginas/Perfil'
+import { Jugadores } from './paginas/Jugadores'
+import { MiPerfil, PerfilDeJugador } from './paginas/Perfil'
 import { Privacidad } from './paginas/Privacidad'
+import '@fontsource-variable/archivo/standard.css'
 import './estilos.css'
 
 const router = createBrowserRouter([
@@ -15,7 +18,14 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <Inicio /> },
       { path: '/entrar', element: <Entrar /> },
-      { path: '/perfil', element: <Perfil /> },
+      {
+        element: <RequiereSesion />,
+        children: [
+          { path: '/perfil', element: <MiPerfil /> },
+          { path: '/jugadores', element: <Jugadores /> },
+          { path: '/jugadores/:steamId', element: <PerfilDeJugador /> },
+        ],
+      },
       { path: '/privacidad', element: <Privacidad /> },
     ],
   },

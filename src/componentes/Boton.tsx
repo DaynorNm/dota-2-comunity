@@ -5,7 +5,7 @@ export function Boton(props: ComponentProps<'button'>) {
     <button
       type="button"
       {...props}
-      className="cursor-pointer rounded-md bg-radiant px-5 py-3 font-semibold text-fondo hover:brightness-110 disabled:cursor-default disabled:opacity-60"
+      className="cursor-pointer rounded-sm bg-accion px-5 py-3 font-semibold text-fondo hover:brightness-110 disabled:cursor-default disabled:opacity-60"
     />
   )
 }

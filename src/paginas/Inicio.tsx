@@ -7,10 +7,9 @@ export function Inicio() {
   const sesion = useSesion()
   return (
     <div className="flex flex-col items-start gap-6">
-      <h1 className="text-4xl font-bold sm:text-6xl">Dota 2 en Bolivia</h1>
+      <h1 className="titulo text-5xl sm:text-7xl">Dota 2 en Bolivia</h1>
       <p className="max-w-prose text-lg text-suave">
-        Salas <span className="text-radiant">5</span>vs<span className="text-dire">5</span> y torneos de la comunidad.
-        Entra con Steam para crear tu perfil de jugador.
+        Salas 5vs5 y torneos de la comunidad. Entra con Steam para crear tu perfil de jugador.
       </p>
       {sesion === null && (
         <>
@@ -22,7 +21,12 @@ export function Inicio() {
           </p>
         </>
       )}
-      {sesion && <Link to="/perfil" className="text-lg underline">Ver mi perfil</Link>}
+      {sesion && (
+        <p className="flex flex-wrap gap-6 text-lg">
+          <Link to="/perfil" className="underline">Ver mi perfil</Link>
+          <Link to="/jugadores" className="underline">Ver jugadores</Link>
+        </p>
+      )}
     </div>
   )
 }

@@ -7,6 +7,7 @@ export function Privacidad() {
       <ul>
         <li>De Steam: tu SteamID, nombre y foto.</li>
         <li>De OpenDota: tu medalla, tu puesto en el ranking y tus cinco héroes más jugados.</li>
+        <li>De ti, si quieres darlos: tu usuario de Discord y tus roles preferidos.</li>
         <li>La fecha en que entraste por primera vez y la de tu última actualización.</li>
       </ul>
       <p>Nunca vemos ni guardamos tu contraseña de Steam.</p>
@@ -17,6 +18,13 @@ export function Privacidad() {
       </p>
       <h2>Cuándo los pedimos</h2>
       <p>Tu nombre y foto, cada vez que entras. Tus datos de Dota 2, en tu primer ingreso y cuando pulsas «Actualizar».</p>
+      <h2>Estadísticas públicas</h2>
+      <p>
+        Cuando un jugador abre un perfil, su navegador pide a OpenDota las partidas recientes, victorias y héroes de
+        esa cuenta. No las guardamos. Si no quieres que se vean, desactiva «Compartir estadísticas de partidas» en las
+        opciones de Dota 2. OpenDota recibe la dirección de red de quien hace la consulta, y las imágenes de héroes y
+        fotos se cargan desde servidores de Steam.
+      </p>
       <h2>Quién los ve</h2>
       <p>Los jugadores que entraron con su cuenta. Quien no ha entrado no los ve.</p>
       <h2>Dónde están</h2>

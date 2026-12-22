@@ -1,15 +1,39 @@
 @import 'tailwindcss';
 
+/* Colores de aguayo: fondo ciruela, hilos amarillo, verde y coral. */
 @theme {
-  --color-fondo: #14181a;
-  --color-texto: #ece9e1;
-  --color-suave: #a3aaa8;
-  --color-linea: #30383a;
-  --color-radiant: #8fbf4d;
-  --color-dire: #e0604a;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-fondo: #241724;
+  --color-panel: #322132;
+  --color-linea: #533c51;
+  --color-texto: #f5eee8;
+  --color-suave: #c4b1bf;
+  --color-accion: #f2b33d;
+  --color-victoria: #86c96f;
+  --color-derrota: #f47c66;
 }
 
-body {
-  background: var(--color-fondo);
-  color: var(--color-texto);
+@layer base {
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accion);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .titulo {
+    font-weight: 750;
+    font-stretch: 85%;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .cifra {
+    font-weight: 650;
+    font-stretch: 80%;
+    font-variant-numeric: tabular-nums;
+  }
 }
