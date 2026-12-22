@@ -106,7 +106,7 @@ function Ficha({ id }: { id: string }) {
         {actualizar.error && <p role="alert">{actualizar.error.message}</p>}
         {jugador.datos_dota_actualizados_en && (
           <p className="text-sm text-suave">
-            Última actualización: {fecha.format(new Date(jugador.datos_dota_actualizados_en))}. Datos de OpenDota.
+            Datos de OpenDota. Última actualización: {fecha.format(new Date(jugador.datos_dota_actualizados_en))}
           </p>
         )}
       </div>
