@@ -25,8 +25,8 @@ funciones que validan quién pide y qué puede hacer.
 
 ## Fase 1. Reemplazar el Excel
 
-- [ ] `feature/login-steam`: entrar con Steam y crear el perfil
-- [ ] `feature/perfiles`: medalla, héroes, roles y Discord
+- [x] `feature/login-steam`: entrar con Steam, medalla y héroes, y página de privacidad
+- [ ] `feature/perfiles`: elegir roles, Discord y ver el perfil de otros
 - [ ] `feature/recargas`: elegir paquete, ver QR, subir comprobante, aprobar o rechazar
 - [ ] `feature/retiros`: solicitar, aprobar y pagar
 - [ ] `feature/panel-admin`: jugadores, saldos, ajustes con motivo y permisos
