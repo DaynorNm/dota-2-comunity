@@ -1,0 +1,28 @@
+# Dependencias y compilación
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secretos: NUNCA se suben
+.env
+.env.*
+!.env.example
+
+# Copias de la base y comprobantes de pago
+backups/
+comprobantes/
+*.dump
+
+# Herramientas locales
+.wrangler/
+supabase/.temp/
+supabase/.branches/
+
+# Editor y sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
