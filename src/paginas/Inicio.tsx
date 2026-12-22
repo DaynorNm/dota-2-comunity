@@ -1,14 +1,32 @@
+import { Link } from 'react-router'
+import { Boton } from '../componentes/Boton'
+import { useSesion } from '../lib/sesion'
+import { irASteam } from '../lib/steam'
+
 export function Inicio() {
+  const sesion = useSesion()
   return (
-    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center gap-6 px-6 py-16">
-      <h1 className="text-4xl font-bold sm:text-6xl">COMUNIDAD.DT</h1>
+    <div className="flex flex-col items-start gap-6">
+      <h1 className="titulo text-5xl sm:text-7xl">Dota 2 en Bolivia</h1>
       <p className="max-w-prose text-lg text-suave">
-        Salas <span className="text-radiant">5</span>vs<span className="text-dire">5</span> y torneos de la
-        comunidad de Dota 2 de Bolivia. Muy pronto podrás entrar con tu cuenta de Steam.
+        Salas 5vs5 y torneos de la comunidad.{sesion === null && ' Entra con Steam para crear tu perfil de jugador.'}
       </p>
-      <footer className="border-t border-linea pt-6 text-sm text-suave">
-        Proyecto de la comunidad, sin relación con Valve. Dota 2 es una marca de Valve Corporation.
-      </footer>
-    </main>
+      {sesion === null && (
+        <>
+          <Boton onClick={irASteam}>Entrar con Steam</Boton>
+          <p className="max-w-prose text-sm text-suave">
+            Escribes tu contraseña en la página de Steam, nunca aquí. Guardamos tu SteamID, nombre, foto, medalla y
+            tus cinco héroes más jugados, y los demás jugadores registrados pueden verlos.{' '}
+            <Link to="/privacidad" className="underline">Más detalles</Link>
+          </p>
+        </>
+      )}
+      {sesion && (
+        <p className="flex flex-wrap gap-6 text-lg">
+          <Link to="/perfil" className="underline">Ver mi perfil</Link>
+          <Link to="/jugadores" className="underline">Ver jugadores</Link>
+        </p>
+      )}
+    </div>
   )
 }

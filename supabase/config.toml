@@ -1,0 +1,9 @@
+project_id = "comunidad-dt"
+
+# Todavía no hay sesión: la función valida la respuesta firmada por Steam.
+[functions.entrar-con-steam]
+verify_jwt = false
+
+# La función valida la sesión del jugador por su cuenta.
+[functions.actualizar-perfil]
+verify_jwt = false

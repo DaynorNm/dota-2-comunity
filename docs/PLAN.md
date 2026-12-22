@@ -25,8 +25,8 @@ funciones que validan quién pide y qué puede hacer.
 
 ## Fase 1. Reemplazar el Excel
 
-- [ ] `feature/login-steam`: entrar con Steam y crear el perfil
-- [ ] `feature/perfiles`: medalla, héroes, roles y Discord
+- [x] `feature/login-steam`: entrar con Steam, medalla y héroes, y página de privacidad
+- [x] `feature/perfiles`: roles, Discord, lista de jugadores y estadísticas públicas de OpenDota
 - [ ] `feature/recargas`: elegir paquete, ver QR, subir comprobante, aprobar o rechazar
 - [ ] `feature/retiros`: solicitar, aprobar y pagar
 - [ ] `feature/panel-admin`: jugadores, saldos, ajustes con motivo y permisos
@@ -40,6 +40,7 @@ Lista cuando el cajero trabaje una semana sin abrir el Excel.
 - [ ] `feature/capitanes`: votación, medalla parecida o elección del admin
 - [ ] `feature/vista-draft`: los 10 perfiles juntos mientras se elige en Dota 2
 - [ ] `feature/resultados`: ganador, reparto de fichas y racha
+- [ ] `feature/historial`: partidas y héroes de cada jugador dentro de la comunidad
 
 Lista cuando 10 jugadores completen una sala con fichas sin valor.
 

@@ -134,6 +134,57 @@ describe('permisos desde el navegador', () => {
   })
 })
 
+describe('datos de Dota 2', () => {
+  const guardar = (heroes: object[]) =>
+    pg.query(`select guardar_datos_dota($1, 5::smallint, 3::smallint, null, $2)`, [ana, JSON.stringify(heroes)])
+
+  it('reemplaza la medalla y los héroes como el servidor', async () => {
+    await pg.exec(`insert into heroes values (1, 'Anti-Mage', 'npc_dota_hero_antimage'), (2, 'Axe', 'npc_dota_hero_axe')`)
+    await pg.exec('set role service_role')
+    try {
+      await guardar([{ id: 1, partidas: 10, victorias: 6 }])
+      await guardar([{ id: 2, partidas: 20, victorias: 9 }])
+    } finally {
+      await pg.exec('reset role')
+    }
+    const { rows } = await pg.query('select heroe_id, partidas, victorias from jugador_heroes')
+    expect(rows).toEqual([{ heroe_id: 2, partidas: 20, victorias: 9 }])
+  })
+
+  it('un jugador no puede usarla para subirse la medalla', async () => {
+    await expect(
+      como(pg, beto, `select guardar_datos_dota(auth.uid(), 8::smallint, null, 1, '[]')`),
+    ).rejects.toThrow('permission denied')
+  })
+})
+
+describe('mis datos', () => {
+  const guardar = (discord: string, roles: number[]) =>
+    como(pg, beto, 'select guardar_mis_datos($1, $2::smallint[])', [discord, roles])
+  const leer = async () =>
+    (
+      await pg.query(
+        `select discord_usuario, array(select posicion from jugador_roles where jugador_id = j.id order by prioridad) as roles
+         from jugadores j where id = $1`,
+        [beto],
+      )
+    ).rows[0]
+
+  it('reemplaza Discord y roles en el orden elegido', async () => {
+    await guardar(' beto.bo ', [3, 1])
+    expect(await leer()).toEqual({ discord_usuario: 'beto.bo', roles: [3, 1] })
+    await guardar('', [5])
+    expect(await leer()).toEqual({ discord_usuario: null, roles: [5] })
+  })
+
+  it('si algo es inválido no cambia nada', async () => {
+    await expect(guardar('nuevo', [2, 2])).rejects.toThrow('jugador_roles')
+    await expect(guardar('nuevo', [9])).rejects.toThrow('jugador_roles')
+    await expect(guardar('x'.repeat(41), [1])).rejects.toThrow('jugadores_discord_valido')
+    expect(await leer()).toEqual({ discord_usuario: null, roles: [5] })
+  })
+})
+
 describe('salas y torneos', () => {
   it('una sala no puede pagar más fichas de las que entran', async () => {
     const crear = (premio: number) =>

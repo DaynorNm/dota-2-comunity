@@ -15,9 +15,11 @@
     "db:generate": "drizzle-kit generate",
     "db:check": "drizzle-kit check",
     "db:migrate": "node db/migrar.mjs",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "funciones:publicar": "npx supabase@3 functions deploy --use-api --remote=coansgfydqzmgxzlcmrs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
     "@supabase/supabase-js": "^2.121.0",
     "@tanstack/react-query": "^5.108.9",
     "drizzle-orm": "^0.45.4",

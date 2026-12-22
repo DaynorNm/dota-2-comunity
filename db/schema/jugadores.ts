@@ -43,6 +43,7 @@ export const jugadores = pgTable(
   (t) => [
     check('jugadores_steam_id64_valido', sql`${t.steamId64} ~ '^7656[0-9]{13}$'`),
     check('jugadores_estrellas_validas', sql`${t.estrellas} between 0 and 5`),
+    check('jugadores_discord_valido', sql`char_length(${t.discordUsuario}) between 2 and 40`),
     index('jugadores_medalla_idx').on(t.medallaCodigo),
   ],
 ).enableRLS()

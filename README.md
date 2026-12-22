@@ -35,6 +35,16 @@ La página abre en http://localhost:5173. Las pruebas no necesitan Supabase.
 3. En **Connect** copia la URL del proyecto, la clave publicable y la conexión **Session pooler** (puerto 5432) dentro de `.env`.
 4. Crea las tablas: `npm run db:migrate`
 
+## Activar el ingreso con Steam
+
+1. En Supabase, **Edge Functions > Secrets**, crea `STEAM_API_KEY` con tu clave de https://steamcommunity.com/dev/apikey.
+2. En **Authentication > Sign In / Providers**, desactiva **Allow new users to sign up** y deja activo el proveedor Email.
+   Así solo se entra con Steam: sin ese paso, cualquiera podría crear una cuenta con un correo.
+3. Inicia sesión una vez con `npx supabase@3 login` y publica las funciones con `npm run funciones:publicar`.
+
+Al publicar la web en otra dirección, crea también el secreto `ORIGENES_PERMITIDOS` con las direcciones
+separadas por comas, por ejemplo `http://localhost:5173,https://comunidad.example`.
+
 El archivo `.env` nunca se sube. Si una clave llega a GitHub, cámbiala en Supabase: borrar el commit no basta.
 
 ## Cambiar la base de datos
