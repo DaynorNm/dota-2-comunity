@@ -26,6 +26,15 @@ export function ImagenMedalla({ jugador, lado }: { jugador: Jugador; lado: numbe
     <span aria-hidden className="relative block shrink-0" style={{ width: lado, height: lado }}>
       {imagen(archivoMedalla(medalla_codigo, puesto_ranking))}
       {medalla_codigo !== 8 && estrellas && imagen(`rank_star_${estrellas}`)}
+      {/* En la placa solo cabe legible en tamaño grande; en la lista va escrito al lado. */}
+      {medalla_codigo === 8 && puesto_ranking && lado >= 96 && (
+        <span
+          className="cifra absolute inset-x-0 text-center leading-none text-white [text-shadow:0_1px_3px_#000,0_0_2px_#000]"
+          style={{ top: '76%', fontSize: lado * 0.13 }}
+        >
+          {puesto_ranking}
+        </span>
+      )}
     </span>
   )
 }
