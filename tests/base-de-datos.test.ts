@@ -158,6 +158,33 @@ describe('datos de Dota 2', () => {
   })
 })
 
+describe('mis datos', () => {
+  const guardar = (discord: string, roles: number[]) =>
+    como(pg, beto, 'select guardar_mis_datos($1, $2::smallint[])', [discord, roles])
+  const leer = async () =>
+    (
+      await pg.query(
+        `select discord_usuario, array(select posicion from jugador_roles where jugador_id = j.id order by prioridad) as roles
+         from jugadores j where id = $1`,
+        [beto],
+      )
+    ).rows[0]
+
+  it('reemplaza Discord y roles en el orden elegido', async () => {
+    await guardar(' beto.bo ', [3, 1])
+    expect(await leer()).toEqual({ discord_usuario: 'beto.bo', roles: [3, 1] })
+    await guardar('', [5])
+    expect(await leer()).toEqual({ discord_usuario: null, roles: [5] })
+  })
+
+  it('si algo es inválido no cambia nada', async () => {
+    await expect(guardar('nuevo', [2, 2])).rejects.toThrow('jugador_roles')
+    await expect(guardar('nuevo', [9])).rejects.toThrow('jugador_roles')
+    await expect(guardar('x'.repeat(41), [1])).rejects.toThrow('jugadores_discord_valido')
+    expect(await leer()).toEqual({ discord_usuario: null, roles: [5] })
+  })
+})
+
 describe('salas y torneos', () => {
   it('una sala no puede pagar más fichas de las que entran', async () => {
     const crear = (premio: number) =>
