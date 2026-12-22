@@ -134,6 +134,30 @@ describe('permisos desde el navegador', () => {
   })
 })
 
+describe('datos de Dota 2', () => {
+  const guardar = (heroes: object[]) =>
+    pg.query(`select guardar_datos_dota($1, 5::smallint, 3::smallint, null, $2)`, [ana, JSON.stringify(heroes)])
+
+  it('reemplaza la medalla y los héroes como el servidor', async () => {
+    await pg.exec(`insert into heroes values (1, 'Anti-Mage', 'npc_dota_hero_antimage'), (2, 'Axe', 'npc_dota_hero_axe')`)
+    await pg.exec('set role service_role')
+    try {
+      await guardar([{ id: 1, partidas: 10, victorias: 6 }])
+      await guardar([{ id: 2, partidas: 20, victorias: 9 }])
+    } finally {
+      await pg.exec('reset role')
+    }
+    const { rows } = await pg.query('select heroe_id, partidas, victorias from jugador_heroes')
+    expect(rows).toEqual([{ heroe_id: 2, partidas: 20, victorias: 9 }])
+  })
+
+  it('un jugador no puede usarla para subirse la medalla', async () => {
+    await expect(
+      como(pg, beto, `select guardar_datos_dota(auth.uid(), 8::smallint, null, 1, '[]')`),
+    ).rejects.toThrow('permission denied')
+  })
+})
+
 describe('salas y torneos', () => {
   it('una sala no puede pagar más fichas de las que entran', async () => {
     const crear = (premio: number) =>

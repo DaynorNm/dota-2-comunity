@@ -15,7 +15,8 @@
     "db:generate": "drizzle-kit generate",
     "db:check": "drizzle-kit check",
     "db:migrate": "node db/migrar.mjs",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "funciones:publicar": "npx supabase@3 functions deploy --use-api --remote=coansgfydqzmgxzlcmrs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
