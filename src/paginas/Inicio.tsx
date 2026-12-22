@@ -9,7 +9,7 @@ export function Inicio() {
     <div className="flex flex-col items-start gap-6">
       <h1 className="titulo text-5xl sm:text-7xl">Dota 2 en Bolivia</h1>
       <p className="max-w-prose text-lg text-suave">
-        Salas 5vs5 y torneos de la comunidad. Entra con Steam para crear tu perfil de jugador.
+        Salas 5vs5 y torneos de la comunidad.{sesion === null && ' Entra con Steam para crear tu perfil de jugador.'}
       </p>
       {sesion === null && (
         <>
